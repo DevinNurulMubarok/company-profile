@@ -1,11 +1,9 @@
-"use client";
-
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getBlogs, BlogPost } from "@/lib/blog";
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { Calendar, User, ArrowRight, Search, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Calendar, User, ArrowRight, Search } from "lucide-react";
 
 export default function BlogList() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
@@ -98,7 +96,7 @@ export default function BlogList() {
                   <p className="text-dark/50 text-sm leading-relaxed mb-8 flex-grow line-clamp-3 font-medium">
                     {blog.excerpt}
                   </p>
-                  <Link href={`/blog/${blog.id}`} className="group/btn inline-flex items-center gap-2 text-primary font-bold text-sm tracking-wide transition-all">
+                  <Link to={`/blog/${blog.id}`} className="group/btn inline-flex items-center gap-2 text-primary font-bold text-sm tracking-wide transition-all">
                     <span>Baca Selengkapnya</span>
                     <ArrowRight size={18} className="transition-transform group-hover/btn:translate-x-2" />
                   </Link>

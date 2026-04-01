@@ -1,13 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Image from "next/image";
-import { Users, Target, Rocket, History, Award } from "lucide-react";
+import { Users, Target, Rocket, Award } from "lucide-react";
 
 const teamMembers = [
   {
     name: "Dr. H. Murni Jaya",
     role: "Founder & Chairman",
-    bio: "Pemimpin visioner yang mendirikan perusahaan pada tahun 1994 dengan satu bus dan impian untuk merevolusi perjalanan di Indonesia.",
+    bio: "Pemimplin visioner yang mendirikan perusahaan pada tahun 1994 dengan satu bus dan impian untuk merevolusi perjalanan di Indonesia.",
     image: "/images/team/founder.png",
   },
   {
@@ -32,7 +31,7 @@ export default function About() {
       {/* Hero Header */}
       <section className="pt-32 pb-20 bg-dark relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <Image src="https://otodriver.com/image/load/800/450/gallery/murni-jaya3462.jpg" alt="Overlay" fill className="object-cover" />
+          <img src="https://otodriver.com/image/load/800/450/gallery/murni-jaya3462.jpg" alt="Overlay" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <h1 className="text-5xl md:text-6xl font-display font-bold text-white mb-6">Visi & Misi Perusahaan</h1>
@@ -85,10 +84,10 @@ export default function About() {
             </div>
             <div className="md:w-2/5 grid grid-cols-1 gap-6">
               <div className="aspect-[16/9] relative rounded-3xl overflow-hidden shadow-lg">
-                <Image src="https://i.pinimg.com/1200x/57/8c/16/578c165c4eab597a2f44889fdd2b2e38.jpg" alt="Armada Murni Jaya 1" fill className="object-cover" />
+                <img src="https://i.pinimg.com/1200x/57/8c/16/578c165c4eab597a2f44889fdd2b2e38.jpg" alt="Armada Murni Jaya 1" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-[16/9] relative rounded-3xl overflow-hidden shadow-lg">
-                <Image src="https://s1.rdbuz.com/bo-images/IDN/WM/29212/1429/FR/ML/webp/bLGYVU.webp" alt="Armada Murni Jaya 2" fill className="object-cover" />
+                <img src="https://s1.rdbuz.com/bo-images/IDN/WM/29212/1429/FR/ML/webp/bLGYVU.webp" alt="Armada Murni Jaya 2" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
@@ -128,7 +127,7 @@ export default function About() {
             {teamMembers.map((member, idx) => (
               <div key={idx} className="group bg-light rounded-3xl overflow-hidden border border-dark/5 transition-all hover:shadow-xl">
                 <div className="relative h-64 w-full">
-                  <Image src={member.image} alt={member.name} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <img src={member.image} alt={member.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                 </div>
                 <div className="p-8">
                   <h3 className="text-xl font-bold text-dark mb-1">{member.name}</h3>

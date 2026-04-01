@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate, Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SeatPicker from "@/components/SeatPicker";
@@ -34,7 +32,7 @@ export default function Booking() {
   const [voucherError, setVoucherError] = useState("");
   const [selectedBank, setSelectedBank] = useState("");
 
-  const router = useRouter();
+  const navigate = useNavigate();
   const [isFromOpen, setIsFromOpen] = useState(false);
   const [isToOpen, setIsToOpen] = useState(false);
   const cities = ["Jakarta", "Yogyakarta", "Bandung", "Surabaya", "Semarang", "Solo", "Malang", "Purworejo", "Purwokerto", "Kebumen", "Cilacap", "Purbalingga", "Banjarnegara"];
@@ -71,13 +69,16 @@ export default function Booking() {
       
       <div className="pt-32 pb-24 px-4">
         <div className="max-w-7xl mx-auto">
-          <button 
-            onClick={() => router.back()} 
-            className="flex items-center gap-2 text-dark/40 hover:text-primary font-bold text-sm transition-colors mb-6 group w-fit"
-          >
-           <ChevronRight className="rotate-180 group-hover:-translate-x-1 transition-transform" size={20} />
-            kembali
-          </button>
+          <div className="flex items-center gap-3 mb-6">
+            <Link to="/" className="text-dark/40 hover:text-primary font-bold text-sm transition-colors">Beranda</Link>
+            <span className="text-dark/10">|</span>
+            <button 
+              onClick={() => navigate(-1)} 
+              className="flex items-center gap-2 text-dark/40 hover:text-primary font-bold text-sm transition-colors group w-fit"
+            >
+              kembali
+            </button>
+          </div>
 
           {/* Progress Bar */}
           <div className="flex items-center justify-center max-w-3xl mx-auto mb-16 relative">

@@ -1,12 +1,9 @@
-"use client";
-
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate, Link } from "react-router-dom";
 import { saveBlog, isAuthenticated } from "@/lib/blog";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ArrowLeft, Send, Type, FileText, UserCircle } from "lucide-react";
-import Link from "next/link";
 
 export default function CreateBlog() {
   const [title, setTitle] = useState("");
@@ -14,20 +11,20 @@ export default function CreateBlog() {
   const [content, setContent] = useState("");
   const [author, setAuthor] = useState("Admin Murni Jaya");
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!isAuthenticated()) {
-      router.push("/login");
+      navigate("/login");
     } else {
       setLoading(false);
     }
-  }, [router]);
+  }, [navigate]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     saveBlog({ title, excerpt, content, author });
-    router.push("/blog");
+    navigate("/blog");
   };
 
   if (loading) return null;
@@ -37,7 +34,7 @@ export default function CreateBlog() {
       <Header />
       <div className="pt-32 pb-24 px-4">
         <div className="max-w-4xl mx-auto">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-dark/50 hover:text-primary transition-colors font-bold mb-8">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-dark/50 hover:text-primary transition-colors font-bold mb-8">
             <ArrowLeft size={18} /> Kembali ke Berita
           </Link>
           

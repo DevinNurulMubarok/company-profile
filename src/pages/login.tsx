@@ -1,7 +1,6 @@
 import { BookOpen, Lock, Mail, ArrowLeft, Eye, EyeOff } from "lucide-react";
-import Link from "next/link";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useRouter } from "next/router";
 
 // Firebase imports
 import { auth, googleProvider } from "@/lib/firebase";
@@ -12,7 +11,7 @@ import {
 } from "firebase/auth";
 
 export default function Login() {
-  const router = useRouter();
+  const navigate = useNavigate();
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +39,7 @@ export default function Login() {
     setError(null);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push("/profile"); // Redirect to profile after successful login
+      navigate("/profile"); // Redirect to profile after successful login
     } catch (err: any) {
       console.warn("Email login error:", err.code);
       if (err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
@@ -59,7 +58,7 @@ export default function Login() {
     setError(null);
     try {
       await signInWithPopup(auth, googleProvider);
-      router.push("/profile"); // Redirect to profile
+      navigate("/profile"); // Redirect to profile
     } catch (err: any) {
       // Ignore if user intentionally closed the popup
       if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") {
@@ -100,7 +99,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-light flex flex-col items-center justify-center px-4 relative">
       {/* Back button */}
-      <Link href="/" className="absolute top-6 left-6 flex items-center gap-2 text-dark/60 hover:text-primary transition-colors">
+      <Link to="/" className="absolute top-6 left-6 flex items-center gap-2 text-dark/60 hover:text-primary transition-colors">
         <ArrowLeft className="w-5 h-5" />
         <span className="font-medium">Kembali Beranda</span>
       </Link>
@@ -233,7 +232,7 @@ export default function Login() {
         <p className="text-center text-dark/70 mt-8 font-medium">
           Belum punya akun?{" "}
           <Link
-            href="/register"
+            to="/register"
             className="text-primary hover:text-primary/80 font-bold transition-colors"
           >
             Daftar sekarang

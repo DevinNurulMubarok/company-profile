@@ -2,8 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { Shield, Zap, Award, Star, Quote } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const featuredServices = [
   {
@@ -72,12 +71,10 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="lg:w-1/2 relative">
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
-                <Image
+                <img
                   src="https://i.pinimg.com/736x/a8/cf/40/a8cf409f81d1ed43a0b29c97b050f276.jpg"
                   alt="Murni Jaya Heritage"
-                  width={600}
-                  height={800}
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-primary/10 rounded-full -z-0 blur-3xl" />
@@ -112,7 +109,7 @@ export default function Home() {
                   <p className="text-dark/50 text-sm">Destinasi</p>
                 </div>
               </div>
-              <Link href="/about" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all group">
+              <Link to="/about" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all group">
                 Pelajari lebih lanjut tentang kami <span className="group-hover:translate-x-1 transition-transform">→</span>
               </Link>
             </div>
@@ -139,7 +136,7 @@ export default function Home() {
                 <p className="text-dark/60 mb-6 flex-grow">{service.description}</p>
                 <div className="pt-6 border-t border-dark/5 w-full">
                   <p className="text-sm font-semibold text-secondary mb-4">{service.price}</p>
-                  <Link href="/services" className="text-dark font-bold hover:text-primary transition-colors text-sm">
+                  <Link to="/services" className="text-dark font-bold hover:text-primary transition-colors text-sm">
                     Lihat Detail
                   </Link>
                 </div>
@@ -191,12 +188,12 @@ export default function Home() {
             Pesan tiket Anda sekarang dan rasakan perjalanan bus paling nyaman di seluruh Indonesia bersama Po. Murni Jaya.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/booking" className="bg-white text-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-light transition-colors">
+            <Link to="/booking" className="bg-white text-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-light transition-colors">
               Pesan Tiket Sekarang
             </Link>
-            <Link href="https://wa.me/628979712006" target="_blank" rel="noopener noreferrer" className="bg-secondary text-white px-10 py-4 rounded-full font-bold text-lg hover:opacity-90 transition-all">
+            <a href="https://wa.me/628979712006" target="_blank" rel="noopener noreferrer" className="bg-secondary text-white px-10 py-4 rounded-full font-bold text-lg hover:opacity-90 transition-all">
               Hubungi Dukungan
-            </Link>
+            </a>
           </div>
         </div>
       </section>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useParams, useNavigate } from "react-router-dom";
 import { getBlogById, BlogPost } from "@/lib/blog";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Calendar, User, ArrowLeft, Share2, MessageCircle, Heart, Send, X, Link as LinkIcon, MessageSquare, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
 import { 
@@ -23,8 +23,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function BlogDetail() {
-  const router = useRouter();
-  const { id } = router.query;
+  const { id } = useParams();
+  const navigate = useNavigate();
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [currentUser, setCurrentUser] = useState<any>(null);
 
@@ -52,7 +52,7 @@ export default function BlogDetail() {
       if (foundBlog) {
         setBlog(foundBlog);
       } else {
-        router.push("/blog");
+        navigate("/blog");
       }
 
       // Fetch Likes Count
@@ -110,7 +110,7 @@ export default function BlogDetail() {
         commentsUnsubscribe();
       };
     }
-  }, [id, router, currentUser]);
+  }, [id, navigate, currentUser]);
 
   const handleLike = async () => {
     if (!id) return;
@@ -201,7 +201,7 @@ export default function BlogDetail() {
       <article className="pt-32 pb-24">
         {/* Hero Image */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-dark/40 hover:text-primary transition-colors font-bold mb-8">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-dark/40 hover:text-primary transition-colors font-bold mb-8">
             <ArrowLeft size={18} /> Kembali ke Berita
           </Link>
           
@@ -266,7 +266,7 @@ export default function BlogDetail() {
               </button>
             </div>
             
-            <Link href="/blog" className="text-primary font-bold hover:underline underline-offset-4 flex items-center gap-2">
+            <Link to="/blog" className="text-primary font-bold hover:underline underline-offset-4 flex items-center gap-2">
               Lihat Berita Lainnya <ArrowRight size={16} />
             </Link>
           </div>

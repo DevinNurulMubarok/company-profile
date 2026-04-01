@@ -1,16 +1,12 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X, User, LogOut } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 // Firebase imports
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 import {
-  signInWithPopup,
   signOut,
   onAuthStateChanged,
   User as FirebaseUser,
@@ -64,13 +60,12 @@ export default function Header() {
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center gap-3">
-              <Link href="/" className="flex items-center gap-2">
-                <div className="relative w-12 h-12 bg-white rounded-full p-1 shadow-md">
-                  <Image
+              <Link to="/" className="flex items-center gap-2">
+                <div className="relative w-12 h-12 bg-white rounded-full p-1 shadow-md flex items-center justify-center">
+                  <img
                     src="/images/logo.png"
                     alt="Murni Jaya Logo"
-                    fill
-                    className="object-contain"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="flex flex-col">
@@ -99,7 +94,7 @@ export default function Header() {
               {navigation.map((item) => (
                 <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.href}
                   className={cn(
                     "text-sm font-medium transition-colors hover:text-primary",
                     isScrolled ? "text-dark/70" : "text-white/80"
@@ -111,7 +106,7 @@ export default function Header() {
 
               {user ? (
                 <div className="flex items-center gap-4 relative">
-                  <Link href="/booking" className="btn-primary shadow-lg ring-2 ring-white/20 whitespace-nowrap">
+                  <Link to="/booking" className="btn-primary shadow-lg ring-2 ring-white/20 whitespace-nowrap">
                     Pesan Tiket
                   </Link>
 
@@ -160,7 +155,7 @@ export default function Header() {
 
                             { 
                               <Link
-                              href="/profile"
+                              to="/profile"
                               className="flex items-center gap-2 px-4 py-2 text-sm text-dark hover:bg-light transition-colors"
                               onClick={() => setIsProfileOpen(false)}
                             >
@@ -189,7 +184,7 @@ export default function Header() {
               ) : (
                 /* ── TOMBOL MASUK — selalu terlihat ── */
                 <Link
-                  href="/login"
+                  to="/login"
                   className={cn(
                     "px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all duration-200 shadow-sm",
                     isScrolled
@@ -230,7 +225,7 @@ export default function Header() {
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
-                    href={item.href}
+                    to={item.href}
                     className="block px-3 py-2 text-base font-medium text-dark hover:text-primary hover:bg-light rounded-md"
                     onClick={() => setIsOpen(false)}
                   >
@@ -252,14 +247,14 @@ export default function Header() {
                         <span className="font-medium truncate">{user.displayName}</span>
                       </div>
                       <Link
-                        href="/profile"
+                        to="/profile"
                         className="block px-3 py-2 text-base font-medium text-dark hover:text-primary hover:bg-light rounded-md"
                         onClick={() => setIsOpen(false)}
                       >
                         Profil Saya
                       </Link>
                       <Link
-                        href="/booking"
+                        to="/booking"
                         className="mt-2 block px-3 py-2 text-base font-medium bg-primary text-white rounded-md text-center"
                         onClick={() => setIsOpen(false)}
                       >
@@ -274,7 +269,7 @@ export default function Header() {
                     </>
                   ) : (
                     <Link
-                      href="/login"
+                      to="/login"
                       onClick={() => setIsOpen(false)}
                       className="w-full block px-3 py-2 text-base font-semibold bg-primary text-white rounded-full text-center shadow"
                     >
@@ -287,8 +282,6 @@ export default function Header() {
           )}
         </AnimatePresence>
       </nav>
-
-
     </>
   );
 }

@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Ticket } from "lucide-react";
 
@@ -10,12 +7,10 @@ export default function Hero() {
     <section className="relative h-screen w-full overflow-hidden flex items-center">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <Image
+        <img
           src="https://otodriver.com/image/load/800/450/gallery/murni-jaya3462.jpg"
           alt="Murni Jaya Luxury Bus"
-          fill
-          className="object-cover"
-          priority
+          className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-dark/80 via-dark/40 to-transparent" />
       </div>
@@ -38,12 +33,12 @@ export default function Hero() {
               Rasakan keunggulan Po. Murni Jaya. Layanan bus premium di seluruh Jawa dengan armada nyaman dan standar keselamatan yang tak tertandingi.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/booking" className="btn-primary flex items-center justify-center gap-2 px-8 py-4 text-lg group">
+              <Link to="/booking" className="btn-primary flex items-center justify-center gap-2 px-8 py-4 text-lg group">
                 <Ticket className="w-5 h-5" />
                 Pesan Tiket Anda
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/services" className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center px-8 py-4 rounded-full font-medium transition-all text-lg">
+              <Link to="/services" className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center px-8 py-4 rounded-full font-medium transition-all text-lg">
                 Jelajahi Layanan
               </Link>
             </div>

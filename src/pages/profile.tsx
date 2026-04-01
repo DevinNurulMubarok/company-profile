@@ -1,4 +1,4 @@
-"use client";
+
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -23,17 +23,25 @@ import {
   Sun,
   Shield,
   Globe,
-  Trash
+  Trash,
+  ArrowLeft,
+  Newspaper,
+  Plus,
+  Edit2,
+  Send,
+  Image,
+  FileText,
+  Type
 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
+import { getBlogs, saveBlog, updateBlog, deleteBlog, BlogPost } from "@/lib/blog";
 
 // Mock data generator for 1000 vouchers
 const generateVouchers = () => {
   const base = [
     { id: "v1", code: "MURNI20", discount: "20%", expiry: "10 Apr 2026", title: "Diskon Lebaran" },
     { id: "v2", code: "NEWUSER", discount: "15%", expiry: "01 Jan 2027", title: "Welcome Bonus" },
+    { id: "v3", code: "PROMO101", discount: "10%", expiry: "31 Dec 2026", title: "Voucher Spesial #1" },
   ];
   const additional = Array.from({ length: 998 }, (_, i) => ({
     id: `v${i + 3}`,
@@ -63,7 +71,11 @@ export default function ProfilePage() {
   const [hideEmail, setHideEmail] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
   const [tripsDone, setTripsDone] = useState(12);
-  const router = useRouter();
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
+  const [isBlogModalOpen, setIsBlogModalOpen] = useState(false);
+  const [editingBlog, setEditingBlog] = useState<BlogPost | null>(null);
+  const [blogFormData, setBlogFormData] = useState({ title: "", excerpt: "", content: "" });
+  const navigate = useNavigate();
 
   const handleClearExpired = () => {
     setHistory(prev => prev.filter(item => item.status !== "Kadaluarsa"));
@@ -79,6 +91,13 @@ export default function ProfilePage() {
       price: "Rp 320.000",
       seat: "14A"
     };
+     const newVoucher = {
+      id: Math.random().toString(36).substr(2, 9),
+      code: `PROMO${100 + vouchers.length}`,
+      discount: `${Math.floor(Math.random() * 15) + 5}%`,
+      expiry: "31 Dec 2026",
+      title: `Voucher Spesial #${vouchers.length + 1}`
+    };
     setHistory(prev => [newTicket, ...prev]);
     setTripsDone(prev => prev + 1);
     setLastUpdated(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
@@ -89,9 +108,14 @@ export default function ProfilePage() {
 
   const translations = {
     id: {
+      backToHome: "Kembali ke Beranda",
       dashboard: "Dashboard",
       orders: "Pesanan Saya",
       vouchers: "Voucher",
+      manageNews: "Kelola Berita",
+      createArticle: "Buat Berita Baru",
+      editArticle: "Edit Berita",
+      noArticles: "Belum ada berita.",
       settings: "Pengaturan",
       accountInfo: "Informasi Akun",
       points: "Poin Murni",
@@ -120,9 +144,14 @@ export default function ProfilePage() {
       privacyModeDesc: "Jangan tampilkan email saya di profil publik."
     },
     en: {
+      backToHome: "Back to Home",
       dashboard: "Dashboard",
       orders: "My Orders",
       vouchers: "Vouchers",
+      manageNews: "Manage News",
+      createArticle: "Create New Article",
+      editArticle: "Edit Article",
+      noArticles: "No articles yet.",
       settings: "Settings",
       accountInfo: "Account Info",
       points: "Murni Points",
@@ -159,11 +188,49 @@ export default function ProfilePage() {
       setUser(currentUser);
       setLoading(false);
       if (!currentUser && !loading) {
-        router.push("/login");
+        navigate("/login");
       }
     });
+
+    // Initial blog load
+    setBlogs(getBlogs());
+
     return () => unsubscribe();
-  }, [loading, router]);
+  }, [loading, navigate]);
+
+  const refreshBlogs = () => {
+    setBlogs(getBlogs());
+  };
+
+  const handleOpenBlogModal = (blog: BlogPost | null = null) => {
+    if (blog) {
+      setEditingBlog(blog);
+      setBlogFormData({ title: blog.title, excerpt: blog.excerpt, content: blog.content });
+    } else {
+      setEditingBlog(null);
+      setBlogFormData({ title: "", excerpt: "", content: "" });
+    }
+    setIsBlogModalOpen(true);
+  };
+
+  const handleSaveBlog = (e: React.FormEvent) => {
+    e.preventDefault();
+    const author = user?.displayName || "Admin Murni Jaya";
+    if (editingBlog) {
+      updateBlog(editingBlog.id, { ...blogFormData, author });
+    } else {
+      saveBlog({ ...blogFormData, author });
+    }
+    refreshBlogs();
+    setIsBlogModalOpen(false);
+  };
+
+  const handleDeleteBlog = (id: string) => {
+    if (window.confirm("Apakah Anda yakin ingin menghapus berita ini?")) {
+      deleteBlog(id);
+      refreshBlogs();
+    }
+  };
 
   const handleDeleteTicket = (id: string) => {
     setHistory(history.filter(item => item.id !== id));
@@ -195,6 +262,10 @@ export default function ProfilePage() {
       <section className="pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
+          <Link to="/" className={`inline-flex items-center gap-2 font-bold mb-8 transition-colors ${isDarkMode ? "text-white/40 hover:text-white" : "text-dark/40 hover:text-primary"}`}>
+            <ArrowLeft size={18} /> {t.backToHome}
+          </Link>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             {/* Sidebar Overlay on Mobile / Content on Desktop */}
@@ -248,6 +319,7 @@ export default function ProfilePage() {
                       { id: "dashboard", label: t.dashboard, icon: User },
                       { id: "orders", label: t.orders, icon: History },
                       { id: "vouchers", label: t.vouchers, icon: Gift },
+                      { id: "manage-news", label: t.manageNews, icon: Newspaper },
                       { id: "settings", label: t.settings, icon: Settings },
                     ].map((item) => (
                       <button
@@ -312,7 +384,7 @@ export default function ProfilePage() {
                           <h3 className="text-lg font-bold mb-2">{t.quickBooking}</h3>
                           <p className="text-white/70 text-sm mb-8">Pesan tiket perjalananmu selanjutnya dengan harga terbaik.</p>
                           <div className="flex flex-wrap gap-3">
-                            <Link href="/booking" className="inline-flex items-center gap-2 bg-white text-primary px-6 py-3 rounded-xl font-bold text-sm hover:scale-105 transition-transform shadow-lg">
+                            <Link to="/booking" className="inline-flex items-center gap-2 bg-white text-primary px-6 py-3 rounded-xl font-bold text-sm hover:scale-105 transition-transform shadow-lg">
                               Cari Tiket <ChevronRight size={16} />
                             </Link>
                             <button 
@@ -544,14 +616,79 @@ export default function ProfilePage() {
                           </button>
                           
                           <div className="pt-4 flex flex-col gap-3">
-                             <button className="flex items-center gap-2 text-primary text-sm font-bold hover:underline transition-all w-fit">
+                              <button className="flex items-center gap-2 text-primary text-sm font-bold hover:underline transition-all w-fit">
                                 <Settings size={18} /> {t.changePass}
-                             </button>
-                             <button className="flex items-center gap-2 text-red-500 text-sm font-bold hover:underline transition-all w-fit">
+                              </button>
+                              <button 
+                                onClick={() => auth.signOut()}
+                                className="flex items-center gap-2 text-red-500 text-sm font-bold hover:underline transition-all w-fit"
+                              >
                                 <LogOut size={18} /> {t.logout}
-                             </button>
+                              </button>
+                           </div>
+                        </div>
+                     </div>
+                  )}
+
+                  {activeTab === "manage-news" && (
+                    <div className="space-y-6">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                          <h3 className={`text-2xl font-display font-bold ${isDarkMode ? "text-white" : "text-dark"}`}>{t.manageNews}</h3>
+                          <p className={`text-sm ${isDarkMode ? "text-white/40" : "text-dark/40"}`}>Kelola berita dan artikel Anda sendiri.</p>
+                        </div>
+                        <button 
+                          onClick={() => handleOpenBlogModal()}
+                          className="flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-transform shadow-xl w-fit"
+                        >
+                          <Plus size={20} /> {t.createArticle}
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4">
+                        {blogs.length === 0 ? (
+                          <div className={`text-center py-20 rounded-[2.5rem] border-2 border-dashed ${isDarkMode ? "border-white/10" : "border-dark/10"}`}>
+                            <Newspaper size={48} className="mx-auto mb-4 text-dark/10" />
+                            <p className="text-dark/30 font-bold uppercase tracking-widest text-sm">{t.noArticles}</p>
                           </div>
-                       </div>
+                        ) : (
+                          blogs.map((blog) => (
+                            <div key={blog.id} className={`${isDarkMode ? "bg-[#0D0D0D] border-white/5" : "bg-white border-dark/5"} p-6 rounded-[2rem] border shadow-sm group hover:border-primary/30 transition-all`}>
+                              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                <div className="flex items-center gap-6">
+                                  <div className="w-24 h-16 rounded-xl overflow-hidden shadow-inner flex-shrink-0">
+                                    <img 
+                                      src={blog.imageUrl || "https://images.unsplash.com/photo-1504711432869-efd597cdd042?q=80&w=2070&auto=format&fit=crop"} 
+                                      alt="Blog thumbnail" 
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <div>
+                                    <h4 className={`font-bold mb-1 group-hover:text-primary transition-colors ${isDarkMode ? "text-white" : "text-dark"}`}>{blog.title}</h4>
+                                    <p className={`text-xs ${isDarkMode ? "text-white/40" : "text-dark/40"}`}>{blog.date} • By {blog.author}</p>
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <button 
+                                    onClick={() => handleOpenBlogModal(blog)}
+                                    className={`p-3 rounded-xl transition-all ${isDarkMode ? "bg-white/5 text-white/60 hover:bg-primary/20 hover:text-primary" : "bg-light text-dark/40 hover:bg-primary/10 hover:text-primary"}`}
+                                    title="Edit Berita"
+                                  >
+                                    <Edit2 size={18} />
+                                  </button>
+                                  <button 
+                                    onClick={() => handleDeleteBlog(blog.id)}
+                                    className={`p-3 rounded-xl transition-all ${isDarkMode ? "bg-white/5 text-white/60 hover:bg-red-500/20 hover:text-red-500" : "bg-light text-dark/40 hover:bg-red-500/10 hover:text-red-500"}`}
+                                    title="Hapus Berita"
+                                  >
+                                    <Trash2 size={18} />
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
                     </div>
                   )}
                 </motion.div>
@@ -643,9 +780,6 @@ export default function ProfilePage() {
                        </div>
                        <span className="text-[9px] font-bold text-green-500 uppercase">Aktif</span>
                      </div>
-                     <div> 
-                      <span className="text-[9px] font-bold text-green-500 uppercase">OFF</span>
-                     </div>
                      <div className="flex items-center justify-between opacity-50">
                        <div className="flex items-center gap-3">
                          <div className="w-8 h-8 rounded-lg bg-dark/5 flex items-center justify-center text-dark/40">
@@ -716,6 +850,99 @@ export default function ProfilePage() {
                   </button>
                 ))}
               </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Blog Editor Modal */}
+      <AnimatePresence>
+        {isBlogModalOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsBlogModalOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className={`${isDarkMode ? "bg-[#0D0D0D] border-white/10" : "bg-white border-dark/5"} relative z-10 w-full max-w-4xl p-10 rounded-[3rem] shadow-2xl border overflow-y-auto max-h-[90vh]`}
+            >
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <h3 className={`text-2xl font-display font-bold ${isDarkMode ? "text-white" : "text-dark"}`}>
+                    {editingBlog ? t.editArticle : t.createArticle}
+                  </h3>
+                  <p className={`text-sm ${isDarkMode ? "text-white/40" : "text-dark/40"}`}>Lengkapi detail berita di bawah ini.</p>
+                </div>
+                <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+                  <Newspaper size={28} />
+                </div>
+              </div>
+
+              <form onSubmit={handleSaveBlog} className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <label className={`text-xs font-bold ${isDarkMode ? "text-white/30" : "text-dark/30"} uppercase tracking-widest pl-2`}>Judul Berita</label>
+                    <div className="relative">
+                      <Type className={`absolute left-4 top-4 ${isDarkMode ? "text-white/20" : "text-dark/20"}`} size={18} />
+                      <input 
+                        required
+                        className={`w-full pl-12 pr-4 py-4 rounded-2xl font-medium outline-none transition-all ${isDarkMode ? "bg-black text-white focus:ring-1 focus:ring-primary" : "bg-light text-dark focus:ring-2 focus:ring-primary"}`}
+                        value={blogFormData.title}
+                        onChange={(e) => setBlogFormData({ ...blogFormData, title: e.target.value })}
+                        placeholder="Contoh: Rute Baru Jakarta-Surabaya"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className={`text-xs font-bold ${isDarkMode ? "text-white/30" : "text-dark/30"} uppercase tracking-widest pl-2`}>Kutipan Singkat (Excerpt)</label>
+                    <div className="relative">
+                      <FileText className={`absolute left-4 top-4 ${isDarkMode ? "text-white/20" : "text-dark/20"}`} size={18} />
+                      <input 
+                        required
+                        className={`w-full pl-12 pr-4 py-4 rounded-2xl font-medium outline-none transition-all ${isDarkMode ? "bg-black text-white focus:ring-1 focus:ring-primary" : "bg-light text-dark focus:ring-2 focus:ring-primary"}`}
+                        value={blogFormData.excerpt}
+                        onChange={(e) => setBlogFormData({ ...blogFormData, excerpt: e.target.value })}
+                        placeholder="Ringkasan singkat untuk tampilan depan."
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className={`text-xs font-bold ${isDarkMode ? "text-white/30" : "text-dark/30"} uppercase tracking-widest pl-2`}>Isi Berita Lengkap</label>
+                  <textarea 
+                    required
+                    rows={10}
+                    className={`w-full p-6 rounded-2xl font-medium outline-none transition-all ${isDarkMode ? "bg-black text-white focus:ring-1 focus:ring-primary" : "bg-light text-dark focus:ring-2 focus:ring-primary"}`}
+                    value={blogFormData.content}
+                    onChange={(e) => setBlogFormData({ ...blogFormData, content: e.target.value })}
+                    placeholder="Tuliskan berita lengkap Anda di sini..."
+                  />
+                </div>
+
+                <div className="flex flex-col md:flex-row gap-4">
+                  <button 
+                    type="submit" 
+                    className="flex-1 py-5 bg-primary text-white font-bold rounded-[1.5rem] shadow-xl hover:scale-[1.02] transition-transform flex items-center justify-center gap-2 group"
+                  >
+                    {editingBlog ? "Simpan Perubahan" : "Terbitkan Berita"}
+                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </button>
+                  <button 
+                    type="button"
+                    onClick={() => setIsBlogModalOpen(false)}
+                    className={`flex-1 py-5 font-bold rounded-[1.5rem] transition-all ${isDarkMode ? "bg-white/5 text-white/40 hover:bg-white/10" : "bg-light text-dark/40 hover:bg-dark/5"}`}
+                  >
+                    Batalkan
+                  </button>
+                </div>
+              </form>
             </motion.div>
           </div>
         )}

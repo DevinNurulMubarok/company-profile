@@ -98,6 +98,21 @@ export const saveBlog = (blog: Omit<BlogPost, "id" | "date">) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
 };
 
+export const updateBlog = (id: string, updatedData: Partial<Omit<BlogPost, "id" | "date">>) => {
+  const blogs = getBlogs();
+  const index = blogs.findIndex(b => b.id === id);
+  if (index !== -1) {
+    blogs[index] = { ...blogs[index], ...updatedData };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
+  }
+};
+
+export const deleteBlog = (id: string) => {
+  const blogs = getBlogs();
+  const filtered = blogs.filter(b => b.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+};
+
 export const isAuthenticated = () => {
   if (typeof window === "undefined") return false;
   return localStorage.getItem("murni_jaya_auth") === "true";

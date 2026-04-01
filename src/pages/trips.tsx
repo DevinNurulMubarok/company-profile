@@ -1,11 +1,10 @@
-"use client";
+
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Bus, MapPin, Clock, Calendar, ArrowRight, ShieldCheck, Zap } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "react-router-dom";
 
 const routes = [
   {
@@ -94,7 +93,7 @@ export default function TripsPage() {
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-dark relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <Image src="https://img.okezone.com/content/2023/02/03/52/2758489/pernah-dijuluki-sebagai-white-killer-siapa-pemilik-po-bus-murni-jaya-VtuApYHkqL.jpeg" alt="Bus Murni Jaya" fill className="object-cover" />
+          <img src="https://img.okezone.com/content/2023/02/03/52/2758489/pernah-dijuluki-sebagai-white-killer-siapa-pemilik-po-bus-murni-jaya-VtuApYHkqL.jpeg" alt="Bus Murni Jaya" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
@@ -141,7 +140,7 @@ export default function TripsPage() {
                 className="group bg-white rounded-[3rem] overflow-hidden border border-dark/5 shadow-xl hover:shadow-2xl transition-all flex flex-col md:flex-row"
               >
                 <div className="relative w-full md:w-64 h-64 md:h-auto overflow-hidden">
-                  <Image src={route.image} alt={route.to} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <img src={route.image} alt={route.to} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-6 left-6">
                     <span className="bg-white/90 backdrop-blur px-4 py-2 rounded-full text-[10px] font-bold text-dark uppercase tracking-widest shadow-lg">
                       {route.class}
@@ -186,7 +185,7 @@ export default function TripsPage() {
                       <p className="text-[10px] font-bold text-dark/30 uppercase tracking-widest mb-1">Mulai Dari</p>
                       <p className="text-2xl font-display font-bold text-secondary">Rp {route.price.toLocaleString()}</p>
                     </div>
-                    <Link href="/booking" className="btn-primary py-4 px-8 text-sm flex items-center gap-2">
+                    <Link to="/booking" className="btn-primary py-4 px-8 text-sm flex items-center gap-2">
                       Pesan Sekarang <ArrowRight size={18} />
                     </Link>
                   </div>
@@ -227,7 +226,7 @@ export default function TripsPage() {
                 </div>
               </div>
               <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-                <Image src="/images/hero_bus.png" alt="Safety First" fill className="object-cover" />
+                <img src="/images/hero_bus.png" alt="Safety First" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>

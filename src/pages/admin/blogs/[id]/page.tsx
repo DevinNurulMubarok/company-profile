@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useParams, useNavigate } from "react-router-dom";
 import { getBlogById, BlogPost } from "@/lib/blog";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Calendar, User, ArrowLeft, Share2, MessageCircle } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export default function BlogDetail() {
-  const router = useRouter();
-  const { id } = router.query;
+  const { id } = useParams();
+  const navigate = useNavigate();
   const [blog, setBlog] = useState<BlogPost | null>(null);
 
   useEffect(() => {
@@ -17,10 +17,10 @@ export default function BlogDetail() {
       if (foundBlog) {
         setBlog(foundBlog);
       } else {
-        router.push("/blog");
+        navigate("/blog");
       }
     }
-  }, [id, router]);
+  }, [id, navigate]);
 
   if (!blog) return null;
 
@@ -31,7 +31,7 @@ export default function BlogDetail() {
       <article className="pt-32 pb-24">
         {/* Hero Image */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-dark/40 hover:text-primary transition-colors font-bold mb-8">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-dark/40 hover:text-primary transition-colors font-bold mb-8">
             <ArrowLeft size={18} /> Kembali ke Berita
           </Link>
           
@@ -76,7 +76,7 @@ export default function BlogDetail() {
                 <MessageCircle size={18} /> Komentar
               </button>
             </div>
-            <Link href="/blog" className="text-primary font-bold hover:underline">
+            <Link to="/blog" className="text-primary font-bold hover:underline">
               Lihat Berita Lainnya
             </Link>
           </div>

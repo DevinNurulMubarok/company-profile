@@ -1,9 +1,8 @@
-"use client";
+
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Mail, Phone, MapPin, Loader2, Users, ArrowRight, Award, Briefcase, Heart, Shield, X, CheckCircle2, GraduationCap, TrendingUp, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -292,11 +291,10 @@ export default function Teams() {
                   <div className="relative w-48 h-48 mb-8">
                     <div className="absolute inset-0 bg-primary/10 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500" />
                     <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-xl">
-                      <Image 
+                      <img 
                         src={leader.image} 
                         alt={leader.name} 
-                        fill 
-                        className="object-cover"
+                        className="w-full h-full object-cover"
                       />
                     </div>
                   </div>
@@ -340,13 +338,13 @@ export default function Teams() {
             <div className="lg:w-1/2 grid grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="relative h-64 rounded-3xl overflow-hidden shadow-lg">
-                  <Image src={cultureImages[0].url} alt={cultureImages[0].title} fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                  <img src={cultureImages[0].url} alt={cultureImages[0].title} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent text-white text-[10px] font-bold uppercase tracking-widest">
                     {cultureImages[0].title}
                   </div>
                 </div>
                 <div className="relative h-48 rounded-3xl overflow-hidden shadow-lg">
-                  <Image src={cultureImages[2].url} alt={cultureImages[2].title} fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                  <img src={cultureImages[2].url} alt={cultureImages[2].title} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent text-white text-[10px] font-bold uppercase tracking-widest">
                     {cultureImages[2].title}
                   </div>
@@ -354,7 +352,7 @@ export default function Teams() {
               </div>
               <div className="pt-12">
                 <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-lg">
-                  <Image src={cultureImages[1].url} alt={cultureImages[1].title} fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                  <img src={cultureImages[1].url} alt={cultureImages[1].title} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2 text-secondary">{cultureImages[1].title}</p>
                     <p className="text-xs text-white/70">{cultureImages[1].desc}</p>
@@ -419,11 +417,10 @@ export default function Teams() {
                         className="group bg-white rounded-3xl overflow-hidden border border-dark/5 transition-all hover:shadow-2xl hover:-translate-y-2"
                       >
                         <div className="relative h-64 w-full overflow-hidden">
-                          <Image 
+                          <img 
                             src={member.picture.large} 
                             alt={`${member.name.first} ${member.name.last}`} 
-                            fill 
-                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                           <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase text-primary border border-primary/20 shadow-sm">
                             Verified
@@ -466,11 +463,10 @@ export default function Teams() {
       {/* Recruitment CTA */}
       <section className="py-24 text-white relative overflow-hidden bg-dark">
         <div className="absolute inset-0 z-0">
-          <Image 
+          <img 
             src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80" 
             alt="Career Background" 
-            fill 
-            className="object-cover brightness-[0.25]" 
+            className="w-full h-full object-cover brightness-[0.25]" 
           />
         </div>
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/20 -skew-x-12 translate-x-1/4 backdrop-blur-sm z-0" />
@@ -597,7 +593,7 @@ export default function Teams() {
                           </div>
                           <p className="text-sm text-white/80 italic font-light">"Murni Jaya menjunjung tinggi kesetaraan peluang bagi seluruh anak bangsa."</p>
                         </div>
-                        <Link href="mailto:karir@murnijaya.com" className="text-secondary font-bold hover:underline flex items-center gap-2">
+                        <Link to="mailto:karir@murnijaya.com" className="text-secondary font-bold hover:underline flex items-center gap-2">
                           Hubungi Tim HR <Mail size={16} />
                         </Link>
                       </div>
@@ -637,11 +633,10 @@ export default function Teams() {
               </button>
 
               <div className="md:w-2/5 relative h-80 md:h-auto">
-                <Image 
+                <img 
                   src={selectedMember.picture.large} 
                   alt={selectedMember.name.first} 
-                  fill 
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent md:hidden" />
                 <div className="absolute bottom-6 left-6 text-white md:hidden">

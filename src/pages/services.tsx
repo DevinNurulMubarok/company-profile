@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Check, Wifi, Monitor, Coffee, Zap, Shield, Clock } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const services = [
   {
@@ -86,7 +86,7 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/booking" className={`w-full py-4 rounded-xl text-center font-bold !text-white transition-opacity hover:opacity-90 ${service.color}`}>
+                  <Link to="/booking" className={`w-full py-4 rounded-xl text-center font-bold !text-white transition-opacity hover:opacity-90 ${service.color}`}>
                     Pesan Sekarang
                   </Link>
                 </div>

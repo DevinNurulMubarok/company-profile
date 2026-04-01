@@ -1,18 +1,14 @@
-"use client";
-
 import { auth, googleProvider } from "@/lib/firebase";
 import { signInWithPopup, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword } from "firebase/auth";
-import { useRouter } from "next/navigation";
+import { useNavigate, Link } from "react-router-dom";
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Mail, Lock, User, ArrowRight, Chrome, Eye, EyeOff } from "lucide-react";
-import Link from "next/link";
-
 
 function Register() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +21,7 @@ function Register() {
     setError(null);
     try {
       await signInWithPopup(auth, googleProvider);
-      router.push("/profile");
+      navigate("/profile");
     } catch (err: any) {
       console.warn(err.code);
       setError("Gagal mendaftar dengan Google.");
@@ -49,14 +45,14 @@ function Register() {
     try {
       const { user } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(user, { displayName: name });
-      router.push("/profile");
+      navigate("/profile");
     } catch (err: any) {
       console.warn(err.code);
       if (err.code === "auth/email-already-in-use") {
         // Email sudah ada — coba langsung login
         try {
           await signInWithEmailAndPassword(auth, email, password);
-          router.push("/profile");
+          navigate("/profile");
         } catch (loginErr: any) {
           console.warn(loginErr.code);
           if (loginErr.code === "auth/wrong-password" || loginErr.code === "auth/invalid-credential") {
@@ -163,7 +159,7 @@ function Register() {
 
             <div className="mt-6 text-center text-sm">
               <span className="text-dark/50">Sudah punya akun? </span>
-              <Link href="/login" className="text-primary font-bold hover:underline">
+              <Link to="/login" className="text-primary font-bold hover:underline">
                 Masuk di sini
               </Link>
             </div>
